@@ -41,7 +41,7 @@ const status = { tersedia: 'Tersedia', dipesan: 'Dipesan', terjual: 'Terjual' };
 
       <aside class="kartu" aria-live="polite" hidden>
         <button type="button" class="silang" data-aksi="tutup" aria-label={t("Tutup")}><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
-        <div class="foto"><img data-isi="foto" alt="" width="960" height="600" /><div class="foto-pilih"><button type="button" data-foto="" aria-pressed="true">{t("Tampak luar")}</button><button type="button" data-foto="-dalam" aria-pressed="false">{t("Ruang dalam")}</button></div></div>
+        <div class="foto"><img data-isi="foto" alt="" width="960" height="600" /><div class="foto-pilih"><button type="button" data-foto="" aria-pressed="true">{t("Tampak luar")}</button><button type="button" data-foto="-dalam" aria-pressed="false">{t("Ruang dalam")}</button></div><span class="ilustrasi">{t("Ilustrasi")}</span></div>
         <div class="kartu-isi">
           <p class="blok"><span data-isi="id"></span><b data-isi="status"></b></p>
           <h2 data-isi="nama" tabindex="-1"></h2>
