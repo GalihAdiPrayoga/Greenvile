@@ -1,8 +1,9 @@
 // Bentuk luar yang ringan untuk siteplan: empat tipe rumah dan kawasannya. Pusat kavling di 0,0; jalan di z-.
-import * as T from 'three'; import { bengkel } from './alat.mjs'; import { noise } from './bahan.mjs'; import { TIPE } from '../src/data/tipe.js'; import { UNIT } from '../src/data/unit.js'; import { LAMPU } from '../src/data/jalan.js';
+import * as T from 'three'; import { bengkel } from './alat.mjs'; import { noise } from './bahan.mjs'; import { TIPE } from '../src/data/tipe.js'; import { UNIT } from '../src/data/unit.js'; import { LAMPU } from '../src/data/jalan.js'; import { LAPANGAN, JEMBATAN } from '../src/data/kawasan.js';
 const gumpal = (B, m, x, y, z, r, sy = .85) => { const g = new T.IcosahedronGeometry(r, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), k = .78 + .44 * noise(a * 1.3 / r + x, b * 1.3 / r + y, c * 1.3 / r + z); p.setXYZ(i, a * k, b * k * sy, c * k); } g.deleteAttribute('uv'); const n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const v = new T.Vector3(p.getX(i), p.getY(i), p.getZ(i)).normalize(); n.setXYZ(i, v.x, v.y, v.z); } B.add(g, m, x, y, z); };
 export const semak = (B, x0, x1, z0, z1, r, y = 0) => { const n = Math.max(1, Math.round(Math.max(x1 - x0, z1 - z0) / r)); for (let i = 0; i <= n; i++) gumpal(B, i % 3 ? 'daunA' : 'daunB', x0 + (x1 - x0) * i / n, y + r * .5, z0 + (z1 - z0) * i / n, r * B.R(.85, 1.15)); };
-export const pohon = (B, x, z, h, r, y = 0) => { B.cyl('bark', .13, .08, h, x, y + h / 2, z, 5); const m = B.R() > .45 ? 'daunA' : 'daunB'; gumpal(B, m, x, y + h + r * .35, z, r); for (let i = 0; i < 2; i++) { const a = B.R(6.28); gumpal(B, m, x + Math.cos(a) * r * .55, y + h + r * B.R(0, .35), z + Math.sin(a) * r * .55, r * .68); } };
+export const TANAM = [];   // letak pohon, supaya mode jalan tidak menembus batangnya
+export const pohon = (B, x, z, h, r, y = 0) => { TANAM.push([+x.toFixed(1), +z.toFixed(1)]); B.cyl('bark', .13, .08, h, x, y + h / 2, z, 5); const m = B.R() > .45 ? 'daunA' : 'daunB'; gumpal(B, m, x, y + h + r * .35, z, r); for (let i = 0; i < 2; i++) { const a = B.R(6.28); gumpal(B, m, x + Math.cos(a) * r * .55, y + h + r * B.R(0, .35), z + Math.sin(a) * r * .55, r * .68); } };
 function kavling(B, w, d) { B.box('rumput', -w / 2, w / 2, -.25, 0, -d / 2, d / 2); }
 const jendela = (B, x0, x1, y0, y1, z, s) => { B.box('black', x0 - .05, x1 + .05, y0 - .05, y1 + .05, Math.min(z, z + s * .04), Math.max(z, z + s * .04)); B.box('jendela', x0, x1, y0, y1, Math.min(z, z + s * .06), Math.max(z, z + s * .06)); };
 // atap pelana, bubungan sepanjang z
@@ -24,8 +25,31 @@ export const buatRumah = (t, cermin) => { const B = bengkel(); RUMAH[t](B); cons
 
 // ---- kawasan ----
 export const tepi = z => 35.5 + 2.2 * noise(z * .045, 3, 1) + 1.2 * noise(z * .13, 5, 2);   // garis tepi danau
+// lapangan mini soccer: rumput berjalur, garis, gawang, pagar jaring, lampu sorot
+function lapangan(B) { const { box, cyl } = B, { x0, x1, z0, z1, pintu } = LAPANGAN, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, G = 'garis', a = x0 + .6, b = x1 - .6, c = z0 + 1.3, d = z1 - 1.3, y = -.03, Y = y + .022, w = .07;
+  for (let i = 0; i < 10; i++) box(i % 2 ? 'lapA' : 'lapB', x0, x1, -.3, y, z0 + (z1 - z0) * i / 10, z0 + (z1 - z0) * (i + 1) / 10);
+  for (const x of [a, b]) box(G, x - w, x + w, y, Y, c, d); for (const z of [c, cz, d]) box(G, a, b, y, Y, z - w, z + w); const cincin = new T.RingGeometry(2.43, 2.57, 28); cincin.rotateX(-Math.PI / 2); B.add(cincin, G, cx, Y, cz); cyl(G, .16, .16, .02, cx, y + .012, cz, 24);
+  for (const [z, s] of [[c, 1], [d, -1]]) { for (const x of [-4, 4]) box(G, cx + x - w, cx + x + w, y, Y, Math.min(z, z + s * 4), Math.max(z, z + s * 4)); box(G, cx - 4, cx + 4, y, Y, z + s * 4 - w, z + s * 4 + w); cyl(G, .13, .13, .02, cx, y + .012, z + s * 5.4, 24);
+    for (const x of [-1.6, 1.6]) { box(G, cx + x - .06, cx + x + .06, y, 2.05, z - .06, z + .06); box(G, cx + x - .025, cx + x + .025, y, 1.95, z - s * .95 - .025, z - s * .95 + .025); box(G, cx + x - .025, cx + x + .025, 1.92, 1.97, Math.min(z, z - s * .95), Math.max(z, z - s * .95)); } box(G, cx - 1.66, cx + 1.66, 1.95, 2.07, z - .06, z + .06); for (let i = 0; i < 6; i++) box(G, cx - 1.6, cx + 1.6, .15 + i * .36, .17 + i * .36, z - s * .95 - .01, z - s * .95 + .01); for (let x = -1.4; x < 1.6; x += .4) box(G, cx + x - .01, cx + x + .01, y, 1.95, z - s * .95 - .01, z - s * .95 + .01); }
+  const pagar = (ax, t, u, v) => { const n = Math.max(1, Math.round((v - u) / 4)); for (let i = 0; i <= n; i++) { const k = u + (v - u) * i / n; ax === 'x' ? box('hijauP', k - .05, k + .05, -.2, 4, t - .05, t + .05) : box('hijauP', t - .05, t + .05, -.2, 4, k - .05, k + .05); } for (const [h, l] of [[.12, .03], [1, .014], [2, .025], [3, .014], [3.97, .03]]) ax === 'x' ? box('hijauP', u, v, h - l, h + l, t - l, t + l) : box('hijauP', t - l, t + l, h - l, h + l, u, v); for (let k = u + .5; k < v; k += .5) ax === 'x' ? box('hijauP', k - .009, k + .009, 0, 4, t - .009, t + .009) : box('hijauP', t - .009, t + .009, 0, 4, k - .009, k + .009); };
+  pagar('z', x0, z0, z1); pagar('z', x1, z0, z1); pagar('x', z0, x0, x1); pagar('x', z1, x0, pintu[0]); pagar('x', z1, pintu[1], x1);
+  for (const x of [x0 - .25, x1 + .25]) for (const z of [z0 + 6, z1 - 6]) { const s = x < cx ? 1 : -1; cyl('black', .1, .07, 7.6, x, 3.6, z, 15); box('black', x - .08, x + .08, 7.3, 7.4, z - 1, z + 1); for (const k of [-.62, .62]) B.add(new T.BoxGeometry(.14, .42, .75), 'lamp', x + s * .12, 7.45, z + k, 0, 0, s * .6); }
+  box('paving', pintu[0] - .3, pintu[1] + .3, -.25, -.03, z1, 1.7); for (const z of [cz - 5, cz + 5]) { box('teakZ', x1 + .6, x1 + 1.05, .38, .45, z - 1.1, z + 1.1); for (const k of [-.9, .9]) box('black', x1 + .65, x1 + 1, -.2, .38, z + k - .04, z + k + .04); } }
+// jembatan rangka di jalan raya: dua sisi rangka Warren berbatang tegak, pengaku atas, pilar, dan trotoar di luar rangka
+function jembatan(B) { const { box, cyl } = B, { x0, x1, z0, z1, tinggi: H, panel, trotoar } = JEMBATAN, L = (x1 - x0) / panel, M = 'baja', c = (z0 + z1) / 2;
+  // batang profil I: badan tipis dan dua sayap
+  const batang = (ax, ay, bx, by, z, t) => { const l = Math.hypot(bx - ax, by - ay), r = Math.atan2(by - ay, bx - ax), nx = -Math.sin(r) * t / 2, ny = Math.cos(r) * t / 2; B.add(new T.BoxGeometry(l, t, t * .3), M, (ax + bx) / 2, (ay + by) / 2, z, 0, 0, r); for (const s of [-1, 1]) B.add(new T.BoxGeometry(l, .05, t), M, (ax + bx) / 2 + nx * s, (ay + by) / 2 + ny * s, z, 0, 0, r); };
+  for (const z of [z0, z1]) { batang(x0 - .3, .25, x1 + .3, .25, z, .5); batang(x0 + L / 2, H, x1 - L / 2, H, z, .46);
+    for (let i = 0; i < panel; i++) { const a = x0 + i * L; batang(a, .25, a + L / 2, H, z, .36); batang(a + L / 2, H, a + L, .25, z, .36); box(M, a + L / 2 - .55, a + L / 2 + .55, H - .75, H + .3, z - .2, z + .2); box(M, a + L / 2 - .1, a + L / 2 + .1, .3, H, z - .08, z + .08); }
+    for (let i = 0; i <= panel; i++) box(M, x0 + i * L - .55, x0 + i * L + .55, 0, .95, z - .2, z + .2); }
+  for (let i = 0; i < panel; i++) { const a = x0 + (i + .5) * L; box(M, a - .14, a + .14, H - .1, H + .22, z0, z1); if (i < panel - 1) for (const s of [-1, 1]) B.add(new T.BoxGeometry(Math.hypot(L, z1 - z0), .1, .12), M, a + L / 2, H + .05, c, s * Math.atan2(z1 - z0, L)); }
+  for (const [a, s] of [[x0 + L / 2, -1], [x1 - L / 2, 1]]) for (const k of [-1, 1]) { const z = c + k * (z1 - z0) / 2; B.add(new T.BoxGeometry(.14, 1.7, .14), M, a, H - .55, z - k * .6, 0, 0, 0); B.add(new T.BoxGeometry(.14, .14, 1.7), M, a, H - .62, z - k * .62, 0, k * .78); }
+  for (let i = 0; i <= panel; i++) box(M, x0 + i * L - .15, x0 + i * L + .15, -.75, -.3, z0 - trotoar - .1, z1); for (const z of [z0 + .3, c, z1 - .3]) box(M, x0, x1, -.8, -.3, z - .1, z + .1);
+  box('paving', 33.5, x1 + 1, -.3, -.02, z0 - trotoar, z0 - .28); const p = z0 - trotoar + .06; for (let x = 35; x <= x1 + 1; x += 2) box('hijauP', x - .035, x + .035, -.05, 1.1, p - .035, p + .035); for (const y of [.4, .75, 1.1]) box('hijauP', 35, x1 + 1, y - .025, y + .025, p - .03, p + .03);
+  for (const x of [x0 + .2, (x0 + x1) / 2, x1 - .2]) { box('batu', x - .7, x + .7, -3.2, -.8, z0 - .6, z1 + .5); } for (let x = x1 + 12; x < 136; x += 12) box('batu', x - .5, x + .5, -3.2, -.3, 56.6, 62.4); for (const z of [56.1, 62.9]) { box('garden', x1 + .4, 138, 0, .75, z - .12, z + .12); }
+  for (const z of [55.95, 63.05]) box('garden', 30, x0 - .6, 0, .75, z - .1, z + .1); for (const x of [x0 + L, x0 + 3 * L, x0 + 5 * L]) box('lamp', x - .35, x + .35, H - .16, H - .1, c - .12, c + .12); }
 export function kawasan() {
-  const B = bengkel(), { box, cyl, R } = B;
+  TANAM.length = 0; const B = bengkel(), { box, cyl, R } = B;
   { const g = new T.PlaneGeometry(336, 224, 80, 54); g.rotateX(-Math.PI / 2); g.translate(-14, 0, 5); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = x - tepi(z), e = 128 + 10 * noise(z * .03, 8, 1) - x; let y = -.16; const l = Math.min(d, e); if (l > -1) y -= Math.min(2.4, (l + 1) * .7); if (x < -112 || z < -58 || z > 78 || x > 128) y += 3.2 * noise(x * .03, 1, z * .03) - 1.2; p.setY(i, y); } g.computeVertexNormals(); B.add(g, 'tanah'); }
   // jalan: boulevard, dua jalan rumah, jalan luar
   box('paving', -.2, 11, -.3, -.02, -37, 45); box('aspal', 1.6, 9.2, -.3, 0, -37, 60); for (const [a, b] of [[-34, -20.5], [-11.5, 17.5], [26.5, 42]]) box('rumput', 5.1, 5.7, -.3, .12, a, b);
@@ -35,18 +59,19 @@ export function kawasan() {
   // pagar kawasan, gerbang, pos jaga
   box('garden', -110, 0, -.2, 1.9, 48, 48.25); box('garden', 11, 33, -.2, 1.9, 48, 48.25); box('garden', -110, 33, -.2, 1.9, -42.25, -42); box('garden', -110, -109.75, -.2, 1.9, -42, 48.2);
   for (const x of [.4, 9.6]) box('batu', x, x + .9, -.2, 5.2, 46.4, 48.6); box('dak', -.6, 11.5, 5.2, 5.6, 45.6, 49.4); for (let x = -.4; x < 11.4; x += .5) box('teakZ', x, x + .14, 4.95, 5.2, 45.7, 49.3); box('wall', 11.8, 14.8, -.2, 2.9, 43.6, 46.6); box('jendela', 11.75, 14.85, 1, 2.2, 43.9, 46.3); box('dak', 11.4, 15.2, 2.9, 3.15, 43.2, 47);
-  // taman barat dan clubhouse
-  box('paving', -98, -76, -.25, -.03, 1.6, 4.4); box('pasir', -93, -82, -.25, -.05, 20, 30); box('batu', -100, -86, -.2, 3.4, -14, -5); box('jendela', -99, -87, .2, 2.8, -5.02, -4.94); box('dak', -101.5, -84, 3.4, 3.75, -15, -1.6); for (let x = -101; x < -84; x += 1.1) box('teakZ', x, x + .16, 3.2, 3.4, -5, -1.7); for (const x of [-101, -93, -84.6]) box('black', x, x + .14, -.2, 3.3, -2, -1.86); box('deck', -101, -84, -.2, .06, -5, -.6); box('stone', -99.5, -85.5, -.2, .04, .2, 1.1);
+  lapangan(B); jembatan(B);
+  // taman barat
+  box('paving', -98, -76, -.25, -.03, 1.6, 4.4); box('pasir', -93, -82, -.25, -.05, 20, 30);
   // promenade danau
   for (let z = -40; z < 46; z += 2) { const a = tepi(z) - 2.6, b = tepi(z + 2) - 2.6; B.add(new T.BoxGeometry(2.1, .27, Math.hypot(2, b - a) + .06), 'deck', (a + b) / 2, -.115, z + 1, Math.atan2(b - a, 2)); }
   { const x = tepi(30); box('deck', x - 2, x + 9, -.1, .05, 36, 38); box('deck', x + 7, x + 12, -.1, .05, 34, 40); }
   // lampu jalan
   for (const [x, z] of LAMPU) { const dua = x === 5.4, barat = x === -75.2; cyl('black', .06, .04, 4.6, x, 2.3, dua ? z : barat ? z : z - 1.1, 5); if (dua) { box('black', x - 1.1, x + 1.1, 4.55, 4.62, z - .05, z + .05); for (const s of [-1, 1]) box('lamp', x + s * .9 - .2, x + s * .9 + .2, 4.5, 4.55, z - .09, z + .09); } else if (barat) { box('black', x - 1.1, x, 4.55, 4.62, z - .05, z + .05); box('lamp', x - 1.1, x - .7, 4.5, 4.55, z - .09, z + .09); } else { box('black', x - .04, x + .04, 4.55, 4.62, z - 1.1, z); box('lamp', x - .09, x + .09, 4.5, 4.55, z - .4, z); } }
   // pohon
-  for (const [z, s] of [[-12.55, 1], [-19.45, 1], [18.55, 1], [25.45, 1]]) for (let x = z < 0 ? -69 : -61; x < -2; x += 16) pohon(B, x + s * R(-.6, .6), z, 2.3, 1.35);
-  for (let z = -32; z < 42; z += 8) { if (Math.abs(z + 16) > 5 && Math.abs(z - 22) > 5) pohon(B, .5, z, 2.6, 1.5); if (Math.abs(z + 19) > 5.5 && Math.abs(z - 19) > 5.5) pohon(B, 5.4, z + 3, 2.2, 1.05); }
+  for (const [z, s] of [[-12.55, 1], [-19.45, 1], [18.55, 1], [25.45, 1]]) for (let x = z < 0 ? -69 : -61; x < -2; x += 16) pohon(B, x + s * R(-.6, .6), z, 2.9, 1.35);
+  for (let z = -32; z < 42; z += 8) { if (Math.abs(z + 16) > 5 && Math.abs(z - 22) > 5) pohon(B, .5, z, 3, 1.5); if (Math.abs(z + 19) > 5.5 && Math.abs(z - 19) > 5.5) pohon(B, 5.4, z + 3, 2.8, 1.05); }
   for (let z = -38; z < 46; z += 7) pohon(B, tepi(z) - 4.6 + R(-.3, .3), z + R(-1, 1), 2.6, 1.5);
-  for (let i = 0; i < 64; i++) { const x = R(-108, -78), z = R(-40, 46); if ((x > -85 && z > -22 && z < 28) || (x > -103 && x < -82 && z > -17 && z < 2) || (z > 0 && z < 6) || (x > -95 && x < -80 && z > 18 && z < 32)) continue; pohon(B, x, z, R(2.2, 3.4), R(1.5, 2.4)); }
+  for (let i = 0; i < 64; i++) { const x = R(-108, -78), z = R(-40, 46); if ((x > -85 && z > -22 && z < 28) || (x > LAPANGAN.x0 - 3 && x < LAPANGAN.x1 + 3 && z > LAPANGAN.z0 - 3 && z < 2) || (z > 0 && z < 6) || (x > -95 && x < -80 && z > 18 && z < 32)) continue; pohon(B, x, z, R(2.2, 3.4), R(1.5, 2.4)); }
   for (let x = -106; x < 32; x += 5.2) { if (x < -2 || x > 13) pohon(B, x + R(-1, 1), 45.2 + R(-1, 1), 2.6, R(1.4, 1.9)); pohon(B, x + R(-1, 1), -39 + R(-1, 1), 2.6, R(1.5, 2.1)); }
   for (const x of [-71, -68]) for (const z of [4, 9, 14, 29, 34, 39]) pohon(B, x + R(-1, 1), z + R(-1, 1), 2.4, R(1.4, 1.9)); for (const z of [36, 39]) for (const x of [13, 18, 23, 28]) pohon(B, x + R(-1, 1), z + R(-1, 1), 2.6, R(1.4, 2));
   for (let i = 0; i < 46; i++) { const a = R(.35, 5.9), d = R(.8, 1.08), x = -22 + Math.cos(a) * 118 * d, z = 3 + Math.sin(a) * 88 * d; if ((z > 50 && z < 69) || x > tepi(z) - 6) continue; pohon(B, x, z, 3, R(2.4, 4), -.4); }   // siluet di balik kabut

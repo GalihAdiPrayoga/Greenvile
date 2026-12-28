@@ -7,6 +7,7 @@ import { t } from '../data/teks.js';
 import Logo from '../components/Logo.astro';
 import hurufUrl from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
 import Pemuat from '../components/Pemuat.astro';
+import Jelajah from '../components/Jelajah.astro';
 import Kisi from '../components/Kisi.astro';
 import { NAMA, SITUS } from '../data/kontak.js';
 const judul = `${NAMA}: pick a home from the 3D siteplan`, ket = '40 lakeside homes. Pick one on the 3D siteplan, turn it around, then walk through it in a 360° room tour.';
@@ -42,6 +43,7 @@ const status = { tersedia: 'Tersedia', dipesan: 'Dipesan', terjual: 'Terjual' };
         <h1>{t("Pilih rumahnya, lalu masuk ke dalamnya.")}</h1>
         <p>{t("40 rumah di tepi danau. Geser untuk memutar kawasan, lalu klik satu rumah.")}</p>
         <ul class="arti">{Object.entries(status).map(([k, s]) => <li class={k}>{t(s)}</li>)}</ul>
+        <button type="button" class="utama keliling" data-aksi="jalan">{t("Jalan keliling")}</button>
         <button type="button" class="bersih" data-aksi="bersih" hidden><span></span> <b>{t("Tampilkan semua")}</b></button>
       </div>
 
@@ -76,6 +78,7 @@ const status = { tersedia: 'Tersedia', dipesan: 'Dipesan', terjual: 'Terjual' };
       </div>
     </section>
 
+    <Jelajah />
     <aside class="laci" id="daftar" aria-labelledby="judul-daftar" inert>
       <div class="laci-atas"><h2 id="judul-daftar" tabindex="-1">{t("Daftar unit")}</h2><button type="button" class="silang" data-aksi="tutupDaftar" aria-label={t("Tutup daftar")}><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
       <form class="saring">

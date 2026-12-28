@@ -2,4 +2,4 @@
 // Transisi antar halaman: kisi kayu menutup, menunggu halaman siap, lalu membuka. Digerakkan src/scripts/kisi.js.
 import Logo from './Logo.astro';
 ---
-<div class="kisi" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i style={`--i:${i}`} />)}<Logo /></div>
+<div class="kisi" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i style={`--i:${i};--p:${[0, 2, 1, 4, 0, 3, 2, 4][i % 8]}`} />)}<Logo /><p hidden><span></span><b></b></p></div>

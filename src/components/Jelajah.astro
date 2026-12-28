@@ -1,0 +1,16 @@
+---
+// Tampilan mode jalan. Digerakkan src/scripts/jelajah.js.
+import { t } from '../data/teks.js'; import { UNIT } from '../data/unit.js'; import { TIPE } from '../data/tipe.js'; import { LAPANGAN as L, JEMBATAN as J } from '../data/kawasan.js'; import { TEPI } from '../data/alam.js';
+const danau = `M${TEPI.map((x, i) => `${x} ${-44 + i * 2}`).join('L')}L92 66L92 -44Z`;
+const kotak = UNIT.map(u => { const [w, d] = TIPE[u.tipe].kavling, q = Math.abs(Math.sin(u.putar)) > .5, a = (q ? d : w) - 1, b = (q ? w : d) - 1; return { x: u.x - a / 2, y: u.z - b / 2, width: a, height: b }; });
+---
+<div class="jalan-ui" hidden>
+  <button type="button" class="kembali" data-aksi="kembaliDariJalan"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" /></svg><span>{t('Ke siteplan')}</span></button>
+  <p class="bantuan"><span class="untuk-kunci">{t('WASD untuk jalan, Shift untuk lari, klik lalu gerakkan mouse untuk menoleh')}</span><span class="saat-kunci">{t('Esc untuk melepas mouse, E untuk masuk rumah')}</span><span class="untuk-jari">{t('Tuas untuk jalan, geser layar untuk menoleh')}</span></p>
+  <div class="dekat" role="status" hidden><p><b></b> <span></span></p><p class="harga-dekat"></p><div class="aksi"><button type="button" class="utama" data-aksi="masukDariJalan">{t('Masuk ke rumah')}</button><a target="_blank" rel="noopener">{t('Booking')}</a></div></div>
+  <div class="peta-jalan">
+    <svg viewBox="-106 -44 198 112" role="img" aria-label={t('Peta kawasan. Klik untuk pindah.')}><path class="danau" d={danau} /><path class="ruas" d="M-106 59.5H92M5.4 58V-36M5.4 -16H-78.5V22H5.4M-78.5 3H-97" /><rect class="rumput" x={L.x0} y={L.z0} width={L.x1 - L.x0} height={L.z1 - L.z0} /><path class="titi" d={`M${J.x0} ${J.z0}H${J.x1}M${J.x0} ${J.z1}H${J.x1}`} />{kotak.map(k => <rect {...k} />)}<path class="aku" d="M0 6.5L4.6 -5L0 -2.4L-4.6 -5Z" /></svg>
+    <div class="tujuan">{[['gerbang', 'Gerbang'], ['lapangan', 'Lapangan'], ['jembatan', 'Jembatan']].map(([k, n]) => <button type="button" data-tujuan={k}>{t(n)}</button>)}</div>
+  </div>
+  <div class="tuas" aria-hidden="true"><i></i></div>
+</div>
