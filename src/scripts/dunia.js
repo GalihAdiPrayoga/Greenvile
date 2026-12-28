@@ -10,7 +10,7 @@ export function aturWaktu(jam, lampu) { const i = Math.max(1, HARI.findIndex(h =
   const s = (jam - 6) / 12 * Math.PI, siang = Math.sin(s) > 0, h = siang ? s : s + Math.PI, t = Math.sin(h); arah.set(Math.cos(h) * 1.18, t * 1.15 + .06, .5).normalize(); U.wSurya.value.copy(siang ? rendah : bulan).lerp(siang ? tinggi : bulan, halus(t, .05, .55)).multiplyScalar(siang ? halus(t, 0, .16) * .8 + halus(t, .1, .6) * .2 : .1 * halus(t, 0, .3));
   for (const l of lampu) { const q = l.userData.pusat; l.userData.putar ? l.position.set(-arah.z, arah.y, arah.x) : l.position.copy(arah); l.position.multiplyScalar(160).add(q); l.color.copy(U.wSurya.value); } U.surya.value.copy(arah); return { kabut: `#${LANGIT.getHexString()}`, gelap: LANGIT.r * .3 + LANGIT.g * .59 + LANGIT.b * .11 < .2 }; }
 
-const KB = 'uniform float kabut; uniform vec3 wKabut; varying vec3 vDunia; float kb(){ return kabut * smoothstep(.68, 1.16, length((vDunia.xz - vec2(-14., 5.)) / vec2(122., 98.))); }';
+const KB = 'uniform float kabut; uniform vec3 wKabut; varying vec3 vDunia; float kb(){ return kabut * smoothstep(.68, 1.16, length((vDunia.xz - vec2(4., 5.)) / vec2(150., 98.))); }';
 // di atas pemandangan tersimpan: buang bagian mobil yang tertutup rumah atau pohon
 const TUTUP_D = 'uniform highp sampler2D latarD; uniform float pakaiLatar;', TUTUP = 'if (pakaiLatar > .5 && gl_FragCoord.z > texelFetch(latarD, ivec2(gl_FragCoord.xy), 0).r + 2e-7) discard;';
 const RINCI = `
@@ -44,7 +44,7 @@ vId = 0.;
 #endif
 #ifdef USE_INSTANCING_COLOR
 #ifdef MOBIL
-if (vId == 22. || vId == 25.) vColor = instanceColor.xyz;
+if (vId == 22.) vColor = instanceColor.xyz;
 #else
 vColor *= instanceColor.xyz;
 #endif
@@ -89,8 +89,8 @@ export const kaca = new T.ShaderMaterial({ transparent: true, depthWrite: false,
 export const bidang = (gelap) => new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: gelap ? T.NormalBlending : T.AdditiveBlending, uniforms: U, vertexShader: 'varying vec3 vDunia; varying vec2 v; void main(){ v = uv * 2. - 1.; vDunia = (modelMatrix * instanceMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vDunia, 1.); }',
   fragmentShader: `${KB} ${TUTUP_D} uniform float malam; varying vec2 v; void main(){ ${TUTUP} float a = smoothstep(1., 0., length(v)); ${gelap ? 'gl_FragColor = vec4(vec3(.02, .025, .03), smoothstep(0., .75, a) * .5 * (1. - malam * .5) * (1. - kb()));' : 'gl_FragColor = vec4(vec3(1., .72, .38) * a * a * malam * .55 * (1. - kb()), 1.);'} }` });
 export const datar = (w, l, y, z = 0) => new T.PlaneGeometry(w, l).rotateX(-Math.PI / 2).translate(0, y, z);
-export function lampuJalan() { const m = new T.InstancedMesh(datar(13, 13, 0), bidang(false), LAMPU.length + 5); LAMPU.forEach(([x, z], i) => m.setMatrixAt(i, new T.Matrix4().makeTranslation(x + (x === -75.2 ? -.9 : 0), .06, z)));
-  const cx = (L.x0 + L.x1) / 2, n = LAMPU.length; [[cx, L.z0 + 7.5, 1.7], [cx, L.z1 - 7.5, 1.7], ...[1, 3, 5].map(i => [J.x0 + i * (J.x1 - J.x0) / J.panel, (J.z0 + J.z1) / 2, 1.1])].forEach(([x, z, k], i) => m.setMatrixAt(n + i, new T.Matrix4().makeScale(k, 1, k).setPosition(x, .12, z))); m.frustumCulled = false; m.renderOrder = 2; return m; }
+export function lampuJalan() { const m = new T.InstancedMesh(datar(13, 13, 0), bidang(false), LAMPU.length + 6); LAMPU.forEach(([x, z], i) => m.setMatrixAt(i, new T.Matrix4().makeTranslation(x + (x === -75.2 ? -.9 : 0), .06, z)));
+  const cx = (L.x0 + L.x1) / 2, n = LAMPU.length; [[cx, L.z0 + 7.5, 1.7], [cx, L.z1 - 7.5, 1.7], ...[1, 3, 5, 7].map(i => [J.x0 + i * (J.x1 - J.x0) / J.panel, (J.z0 + J.z1) / 2, 1.1])].forEach(([x, z, k], i) => m.setMatrixAt(n + i, new T.Matrix4().makeScale(k, 1, k).setPosition(x, .12, z))); m.frustumCulled = false; m.renderOrder = 2; return m; }
 
 // mobil: tiga bentuk, tiap jalur diikuti terus-menerus; warna bodi per mobil
 const CAT = ['#d9d8d3', '#54595c', '#b4b5b2', '#e2e0da', '#3f4a54', '#c4beb1', '#8b8f8f'];

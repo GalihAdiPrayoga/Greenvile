@@ -8,6 +8,8 @@ const kabar = el.querySelector('p'); export const kabari = (s, f) => { kabar.que
 
 // loader pertama: gambar di dalam huruf bertambah mengikuti unduhan
 const P = document.querySelector('.pemuat'); export const besar = +P.dataset.besar;
-export const muat = f => P.style.setProperty('--f', Math.min(1, f));
+let sasaran = 0, tampak = 0, penuh; const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, terisi = new Promise(r => { penuh = r; });
+// isinya mengejar unduhan, tapi paling cepat 1,7 detik dari kosong sampai penuh supaya animasinya selalu utuh
+export const muat = f => { sasaran = Math.max(sasaran, Math.min(1, f)); }; { let l = performance.now(); const maju = w => { const dt = Math.min(.15, (w - l) / 1000); l = w; tampak = tenang ? sasaran : Math.min(sasaran, tampak + dt / 1.7); P.style.setProperty('--f', tampak); tampak < 1 ? requestAnimationFrame(maju) : penuh(); }; requestAnimationFrame(maju); }
 // huruf l dibesarkan dari tengah batangnya, jadi seluruh layar akhirnya berada di dalam huruf itu
-export const selesai = () => { muat(1); const s = P.querySelector('svg'), h = s.querySelector('text'), i = h.textContent.lastIndexOf('l'); try { const b = h.getExtentOfChar(Math.max(0, i)); s.style.transformOrigin = `${b.x + b.width / 2}px ${b.y + b.height * .5}px`; } catch {} P.classList.add('usai'); setTimeout(() => P.remove(), 1300); };
+export const selesai = async () => { muat(1); await terisi; await tidur(tenang ? 0 : 280); const s = P.querySelector('svg'), h = s.querySelector('text'), i = h.textContent.lastIndexOf('l'); try { const b = h.getExtentOfChar(Math.max(0, i)); s.style.transformOrigin = `${b.x + b.width / 2}px ${b.y + b.height * .5}px`; } catch {} P.classList.add('usai'); setTimeout(() => P.remove(), 1300); };

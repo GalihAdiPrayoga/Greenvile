@@ -118,6 +118,8 @@ Bertanda **(usul)** = pilihan saya, ikut disetujui bersama rencananya.
 ### Perubahan lanjutan 28 Desember 2026 (atas permintaan pengguna, menggantikan bagian di atas bila berbeda)
 - Loader pertama: jendela huruf (H). Transisi halaman: kisi kayu dengan tekstur serat, bilah berputar seperti kisi sungguhan.
 - Jembatan kecil dan pulau dihapus. Rangka segitiga dipasang di jalan raya yang melintasi danau, dengan trotoar yang bisa dilalui.
-- Mode jalan memakai sudut pandang orang pertama, tanpa karakter yang terlihat. Klik mengunci mouse, Esc melepas, E masuk rumah.
+- Mode jalan memakai sudut pandang orang pertama, tanpa karakter yang terlihat. Kendali seperti Street View: geser untuk menoleh, klik jalan untuk berjalan ke sana, WASD tetap bisa, E masuk rumah. Tombol Walk around dan panah di peta kecil bisa diseret ke titik mana pun; di atas rumah berarti mulai dari depan pintunya.
 - Dunia dari dekat (`src/scripts/dekat.js`): kawasan dipecah per petak 22 m dan hanya yang terlihat yang digambar; daun, rumput, bayangan tajam, langit, dan model rumah rinci dimuat di sekitar pengunjung, dicicil 3 ms tiap gambar.
-- Benda (`src/data/benda.js`, `src/scripts/taruh.js`): orang, bangku, sepeda, pohon, mobil; paling banyak 30; tersimpan di browser dan bisa dibagikan lewat tautan.
+- Fitur meletakkan benda dihapus atas permintaan pengguna.
+- Loader pertama selalu terisi penuh sebelum terbuka, paling cepat 1,7 detik, walau unduhan lebih cepat.
+- Jembatan rangka 64 m sampai daratan seberang, dan sudut awal memperlihatkan seluruh bentangnya.

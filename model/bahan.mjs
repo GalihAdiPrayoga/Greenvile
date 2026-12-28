@@ -61,6 +61,5 @@ mat('art2', (o, x, y, z) => { const u = (z + .8) / .7, v = (y - 5.15) / .42; mix
 mat('daun2', (o, x, y, z) => { mix(o, [.07, .16, .04], [.26, .4, .1], fbm(x * 1.4, y * 1.4, z * 1.4) * 1.05); }, 0, 0, { thin: .4 });
 mat('cat', flat([.8, .8, .8]), .05, .1); mat('lampuD', flat([.82, .85, .86]), .06, .05); mat('lampuB', flat([.42, .02, .015]), .05, .08); mat('ban', flat([.028, .028, .029])); mat('velg', flat([.52, .53, .54]), .4, .2);
 mat('lapA', flat([.13, .27, .085])); mat('lapB', flat([.175, .33, .11])); mat('baja', flat([.47, .5, .46])); mat('hijauP', flat([.09, .16, .115]));
-mat('baju', flat([.8, .8, .8])); mat('kulit', flat([.5, .29, .185])); mat('rambut', flat([.035, .026, .022])); mat('celana', flat([.085, .1, .135])); mat('sepatu', flat([.72, .7, .66]));
 export const mats = M;
 

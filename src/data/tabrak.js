@@ -36,5 +36,7 @@ export function gerak([x, z], dx, dz, lain) { const n = Math.max(1, Math.ceil(Ma
 const LANTAI = [[1.6, 9.2, -37, 60, 0], [-76, 2, -18.7, -13.3, 0], [-76, 2, 19.3, 24.7, 0], [-81.2, -75.8, -18.7, 24.7, 0], [-.2, 11, -37, 45, -.02], [-76, 1.6, -20, -12, -.02], [-76, 1.6, 18, 26, -.02], [-82.5, -74.5, -20, 26, -.02], [-98, -76, 1.6, 4.4, -.03], [L.x0, L.x1, L.z0, L.z1, -.03], [L.pintu[0] - .3, L.pintu[1] + .3, L.z1, 1.7, -.03], [-93, -82, 20, 30, -.05], ...UNIT.map(u => { const [w, d] = TIPE[u.tipe].kavling; return [...kotakUnit(u, [-w / 2, w / 2, -d / 2, d / 2]), 0]; })];
 export function pijak(x, z) { if (z > 53.6 && x > -112) return -.03; if (x > tepi(z) - 3.7) return .02; for (const [a, b, c, d, y] of LANTAI) if (x > a && x < b && z > c && z < d) return y; return -.16; }
 export const depan = u => keDunia(u, PINTU[u.tipe][0], -TIPE[u.tipe].kavling[1] / 2 - 1);
+// unit yang kavlingnya memuat titik ini, atau undefined
+export const kavling = (x, z) => UNIT.find(u => { const [w, d] = TIPE[u.tipe].kavling, c = Math.cos(u.putar), s = Math.sin(u.putar), p = x - u.x, q = z - u.z; return Math.abs(p * c - q * s) <= w / 2 && Math.abs(p * s + q * c) <= d / 2; });
 export const pintu = u => keDunia(u, ...PINTU[u.tipe]);
 export const TEMPAT = { gerbang: [3.4, 45, Math.PI], lapangan: [-87.7, 3, Math.PI], jembatan: [35.5, J.z0 - 1.1, Math.PI / 2] };
