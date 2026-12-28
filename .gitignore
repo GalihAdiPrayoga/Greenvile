@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+*.ppm
+.beku/
+.env*
+!.env.example
