@@ -50,7 +50,7 @@ export async function panggung(kanvas, label, { pilih, lepas, putus, unduh }) {
 
   // kamera: sasaran, arah putar, kemiringan, jarak
   const V = { x: 0, y: 0, z: 0, a: 0, e: 0, d: 0 }, K = { ...V }; let mode = 'kawasan', langkah = null, rapat = null, unit = null, laci = false, sorot = null, kotor = true, waktu = 0, diam = false, fokus = 0, gx = 0, gy = 0;
-  const awal = () => kecil() ? { x: -20, y: 0, z: 4, a: 1.15, e: .72, d: 285 } : { x: -12, y: 0, z: 9, a: 1.02, e: .47, d: 188 };
+  const awal = () => kecil() ? { x: -20, y: 0, z: 4, a: 1.15, e: .72, d: 285 } : { x: -6, y: 0, z: 14, a: .86, e: .47, d: 192 };
   const ke = (o, langsung) => { Object.assign(K, o); let s = K.a - V.a; s -= Math.round(s / (2 * Math.PI)) * 2 * Math.PI; V.a = K.a - s; if (langsung || tenang) Object.assign(V, K); kotor = true; };
   const jepit = T.MathUtils.clamp, batas = () => { if (mode === 'kawasan') { K.x = jepit(K.x, -92, 64); K.z = jepit(K.z, -36, 58); K.d = jepit(K.d, 34, kecil() ? 320 : 215); K.e = jepit(K.e, .24, 1.35); } else if (mode === 'jalan') K.e = jepit(K.e, -1.25, 1.25); else { K.d = jepit(K.d, 16, 90); K.e = jepit(K.e, .06, 1.45); } };
   ke(awal(), true); if (!tenang) { V.a += .5; V.d *= 1.12; }
@@ -79,17 +79,20 @@ export async function panggung(kanvas, label, { pilih, lepas, putus, unduh }) {
   const jari = new Map(); let jalan = 0, jarak = 0; const redup = UNIT.map(() => false), set = u => { if (u !== sorot) { sorot = u; kotor = true; kanvas.style.cursor = u ? 'pointer' : ''; } };
   const pindah = (dx, dy) => { const k = V.d * .0011 * 900 / kanvas.clientHeight * .65, c = Math.cos(V.a), s = Math.sin(V.a); K.x -= (dx * c + dy * s * 1.5) * k; K.z -= (-dx * s + dy * c * 1.5) * k; };
   kanvas.oncontextmenu = e => e.preventDefault();
-  kanvas.onpointerdown = e => { jari.set(e.pointerId, [e.clientX, e.clientY, e.button === 2 || e.shiftKey]); if (jari.size === 1) jalan = 0; jarak = 0; try { kanvas.setPointerCapture(e.pointerId); } catch {} };
-  kanvas.onpointermove = e => { const j = jari.get(e.pointerId); if (!j) { if (e.pointerType === 'mouse' && mode === 'kawasan') set(cari(e)); return; }
+  let kaitan = null; kanvas.onpointerdown = e => { if (e.button === 0 && !jari.size && api.dunia.kait?.turun(e)) { kaitan = e.pointerId; try { kanvas.setPointerCapture(e.pointerId); } catch {} return; } jari.set(e.pointerId, [e.clientX, e.clientY, e.button === 2 || e.shiftKey]); if (jari.size === 1) jalan = 0; jarak = 0; try { kanvas.setPointerCapture(e.pointerId); } catch {} };
+  kanvas.onpointermove = e => { if (kaitan === e.pointerId) return api.dunia.kait.gerak(e); const j = jari.get(e.pointerId); if (!j) { if (e.pointerType === 'mouse' && mode === 'kawasan' && !api.dunia.menaruh) set(cari(e)); return; }
     const dx = e.clientX - j[0], dy = e.clientY - j[1]; j[0] = e.clientX; j[1] = e.clientY; jalan += Math.abs(dx) + Math.abs(dy); if (jalan < 5) return; set(null); kanvas.classList.add('geser');
     if (jari.size > 1) { const [a, b] = [...jari.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (jarak) K.d *= jarak / g; jarak = g; if (mode === 'kawasan') pindah(dx / 2, dy / 2); } else if (j[2] && mode === 'kawasan') pindah(dx, dy); else if (mode === 'jalan') { if (!document.pointerLockElement) { K.a += dx * .0042; K.e += dy * .0034; } } else { K.a -= dx * .0055; K.e += dy * .0035; } kotor = true; };
-  kanvas.onpointerup = kanvas.onpointercancel = e => { const a = jari.delete(e.pointerId); kanvas.classList.remove('geser'); kotor = true; if (a && e.type === 'pointerup' && e.button === 0 && jalan < 6 && mode === 'kawasan') { const u = cari(e); u ? pilih(u.id) : unit && lepas(); } }; kanvas.onpointerleave = () => set(null);
+  kanvas.onpointerup = kanvas.onpointercancel = e => { if (kaitan === e.pointerId) { kaitan = null; return api.dunia.kait.naik(e); } const a = jari.delete(e.pointerId); kanvas.classList.remove('geser'); kotor = true; if (a && e.type === 'pointerup' && e.button === 0 && jalan < 6 && mode === 'kawasan' && !api.dunia.menaruh) { const u = cari(e); u ? pilih(u.id) : unit && lepas(); } }; kanvas.onpointerleave = () => set(null);
   kanvas.addEventListener('wheel', e => { e.preventDefault(); const d = K.d; K.d *= Math.exp(jepit(e.deltaY, -120, 120) * .0014); batas(); if (mode === 'kawasan' && !unit) { bidik(e); if (ray.ray.intersectPlane(tanah, hit)) { const k = 1 - K.d / d; K.x += (hit.x - K.x) * k * (k > 0 ? 1 : .3); K.z += (hit.z - K.z) * k * (k > 0 ? 1 : .3); } } kotor = true; }, { passive: false });
   kanvas.onkeydown = e => { if (mode === 'jalan') return; const k = { ArrowLeft: ['a', .25], ArrowRight: ['a', -.25], ArrowUp: ['e', .12], ArrowDown: ['e', -.12] }[e.key]; if (k) { e.preventDefault(); K[k[0]] += k[1]; } else if (e.key === '+' || e.key === '=') K.d *= .85; else if (e.key === '-') K.d *= 1.18; else return; kotor = true; };
   let bendaP; const benda = () => bendaP ??= loader.loadAsync('/model/benda.glb').then(({ scene: s }) => Object.fromEntries(s.children.map(m => [m.name, m]))).catch(e => { bendaP = null; throw e; });
   kanvas.addEventListener('webglcontextlost', () => putus(true)); kanvas.addEventListener('webglcontextrestored', () => { latar = salin = null; for (const s of [kawasan, rumah]) s.userData.bayang = 2; kotor = true; putus(false); });
   requestAnimationFrame(gambar);
-  return {
+  const api = {
+    // untuk meletakkan benda: titik tanah di bawah penunjuk, arah kanan dan depan layar, jarak pandang
+    tunjuk: e => { bidik(e); return ray.ray.intersectPlane(tanah, hit) && hit.distanceTo(cam.position) < 260 ? { x: hit.x, z: hit.z } : null; }, sumbu: () => { const s = Math.sin(V.a), c = Math.cos(V.a); return mode === 'jalan' ? [-c, s, s, c] : [c, -s, -s, -c]; }, jauh: () => mode === 'jalan' ? 8 : V.d,
+    siram(b) { kotor = true; if (b) kawasan.userData.bayang = 1; }, lihat(x, z) { if (mode === 'kawasan') ke({ x, z, y: -5, d: Math.min(K.d, 58), e: .62 }); },
     V, K, r, get mutu() { return mutu; }, set mutu(m) { mutu = atap = m; kotor = true; }, sorot: id => { set(UNIT.find(u => u.id === id) || null); }, laci: b => { laci = b; kotor = true; },
     kawasan(u, langsung) { panggilan++; if (mode !== 'kawasan') langsung = true; mode = 'kawasan'; penanda.visible = true; if (rapat) { rapat.nyala(false); UNIT.forEach(taruh); } const lama = unit; unit = u; sorot = null; if (lama && lama !== u) taruh(lama); if (u) { const [, i, g] = tempat.get(u); taruh(u); jagoan.geometry = g.geometry; jagoan.matrix.copy(mat4(u, tinggi.get(u))).multiply(g.matrixWorld); ke({ x: u.x, y: 2.5, z: u.z, a: u.putar + (u.tipe === 'danau' ? .62 : Math.PI + .5), e: .46, d: (kecil() ? 78 : 56) * (TIPE[u.tipe].lantai > 1 ? 1 : .88) }, langsung); } else ke(awal(), langsung); },
     // mode jalan: f(dt) dipanggil tiap gambar dan mengisi sasaran kamera
@@ -101,4 +104,5 @@ export async function panggung(kanvas, label, { pilih, lepas, putus, unduh }) {
     waktu(jam) { const h = aturWaktu(jam, matahari); for (const l of lampuD) l.intensity = U.malam.value * 9; for (const s of [kawasan, rumah]) s.userData.bayang = 1; kotor = true; const e = document.documentElement; e.style.setProperty('--kabut', h.kabut); e.classList.toggle('malam', h.gelap); },
     saring(cocok) { UNIT.forEach((u, i) => { redup[i] = !cocok(u); titikG.attributes.nyala.array[i] = redup[i] ? 0 : 1; }); titikG.attributes.nyala.needsUpdate = true; const w = new T.Color(); for (const m of inst) { m.userData.us.forEach((u, i) => m.setColorAt(i, w.setScalar(cocok(u) ? 1 : .5))); m.instanceColor.needsUpdate = true; } kotor = true; },
   };
+  return api;
 }

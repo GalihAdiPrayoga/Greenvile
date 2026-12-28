@@ -2,7 +2,7 @@
 
 **Tanggal:** 28 Desember 2026
 **Spec:** `../specs/2026-12-26-perumahan-3d-design.md`, bagian "Perubahan 28 Desember 2026"
-**Status:** Disetujui 28 Desember 2026. Tahap 1 selesai.
+**Status:** Selesai 28 Desember 2026. Tahap 3 sampai 5 berubah atas permintaan pengguna: lihat "Perubahan lanjutan" pada spec.
 
 ## Ringkasan
 1. Merek Greenvile, logo, foto, navbar, tombol kembali.

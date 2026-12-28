@@ -100,7 +100,7 @@ Bertanda **(usul)** = pilihan saya, ikut disetujui bersama rencananya.
 
 **Kawasan**
 - Clubhouse di sisi kiri diganti lapangan mini soccer 16 × 26 m: garis, gawang, jaring, lampu sorot malam.
-- Dermaga diganti jembatan rangka segitiga (Warren) menuju pulau kecil dengan gazebo (usul). Letaknya di tengah tepi danau (z −7), supaya terlihat sejak tampilan awal.
+- Dermaga diganti jembatan rangka segitiga (Warren) menuju pulau kecil dengan gazebo (usul).
 
 **Mode jalan**
 - Karakter dilihat dari belakang, berjalan di seluruh kawasan termasuk jembatan dan lapangan, tidak menembus rumah, pagar, air, atau mobil.
@@ -114,3 +114,10 @@ Bertanda **(usul)** = pilihan saya, ikut disetujui bersama rencananya.
 - Tersimpan di browser pengunjung dan bisa dibagikan lewat tautan. Tidak terlihat oleh pengunjung lain tanpa tautan itu.
 
 **Tidak termasuk:** warga berjalan otomatis, suara, perbandingan rumah, simulasi KPR, server, Astro 7, render ulang panorama. Jembatan dan pulau tidak muncul di panorama rumah Danau.
+
+### Perubahan lanjutan 28 Desember 2026 (atas permintaan pengguna, menggantikan bagian di atas bila berbeda)
+- Loader pertama: jendela huruf (H). Transisi halaman: kisi kayu dengan tekstur serat, bilah berputar seperti kisi sungguhan.
+- Jembatan kecil dan pulau dihapus. Rangka segitiga dipasang di jalan raya yang melintasi danau, dengan trotoar yang bisa dilalui.
+- Mode jalan memakai sudut pandang orang pertama, tanpa karakter yang terlihat. Klik mengunci mouse, Esc melepas, E masuk rumah.
+- Dunia dari dekat (`src/scripts/dekat.js`): kawasan dipecah per petak 22 m dan hanya yang terlihat yang digambar; daun, rumput, bayangan tajam, langit, dan model rumah rinci dimuat di sekitar pengunjung, dicicil 3 ms tiap gambar.
+- Benda (`src/data/benda.js`, `src/scripts/taruh.js`): orang, bangku, sepeda, pohon, mobil; paling banyak 30; tersimpan di browser dan bisa dibagikan lewat tautan.

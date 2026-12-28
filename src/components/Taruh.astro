@@ -1,0 +1,10 @@
+---
+// Baki benda. Digerakkan src/scripts/taruh.js.
+import { t } from '../data/teks.js'; import { JENIS } from '../data/benda.js';
+---
+<div class="baki" role="region" aria-label={t('Letakkan benda')} hidden>
+  <p role="status"></p>
+  <div class="baki-pilih"><button type="button" data-baki="putar">{t('Putar')}</button><button type="button" data-baki="warna">{t('Ganti warna')}</button><button type="button" data-baki="hapus">{t('Hapus')}</button></div>
+  <div class="baki-jenis">{Object.entries(JENIS).map(([k, j]) => <button type="button" data-tambah={k}>{t(j.nama)}</button>)}</div>
+  <div class="baki-akhir"><button type="button" data-baki="urung">{t('Urungkan')}</button><button type="button" data-baki="salin">{t('Salin tautan')}</button><button type="button" class="utama" data-aksi="taruh">{t('Selesai')}</button></div>
+</div>
