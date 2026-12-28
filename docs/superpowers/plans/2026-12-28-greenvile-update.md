@@ -2,7 +2,7 @@
 
 **Tanggal:** 28 Desember 2026
 **Spec:** `../specs/2026-12-26-perumahan-3d-design.md`, bagian "Perubahan 28 Desember 2026"
-**Status:** Draft, menunggu persetujuan
+**Status:** Disetujui 28 Desember 2026. Tahap 1 selesai.
 
 ## Ringkasan
 1. Merek Greenvile, logo, foto, navbar, tombol kembali.
@@ -24,14 +24,14 @@ Semua path relatif terhadap folder `perumahan/`. Setiap tahap berakhir dengan si
 
 ## Tahap 1: Merek dan tampilan
 
-### Task 1: Titik kembali
+### Task 1: Titik kembali (selesai)
 **Files:** `[NEW] .git/` (lokal, tanpa push), `[MODIFY] .gitignore` (tambah `.beku/`)
 - Proyek belum memakai git, jadi belum ada cara membatalkan perubahan. `git init`, lalu commit keadaan sekarang.
 
 **Validasi:** `git status` bersih; tidak ada file `.env` yang ikut.
 **Bergantung pada:** tidak ada
 
-### Task 2: Nama dan logo
+### Task 2: Nama dan logo (selesai)
 **Files:**
 - `[MODIFY] src/data/kontak.js`: konstanta `NAMA`
 - `[NEW] src/components/Logo.astro`: ikon SVG, `currentColor`
@@ -47,14 +47,14 @@ Semua path relatif terhadap folder `perumahan/`. Setiap tahap berakhir dengan si
 **Validasi:** SVG ditumpuk di atas PNG asli dan garisnya berimpit. Pencarian "Selasar" di `src/` dan `dist/` hanya menyisakan kunci terjemahan internal. Favicon terbaca pada 16 px.
 **Bergantung pada:** Task 1
 
-### Task 3: Foto baru
+### Task 3: Foto baru (selesai)
 **Files:** `[MODIFY] public/foto/*.webp` (8 file), `[MODIFY] src/pages/index.astro`, `src/data/teks.js`, `src/styles/global.css` (keterangan "Illustration"), `[MODIFY] prompt-foto-rumah.md` (nama)
 - Hilangkan emblem dan pelat mobil di foto Teras, Sudut, dan Tingkat.
 
 **Validasi:** delapan foto tampil di kartu, tab Outside/Inside benar, tiap foto di bawah 450 KB, emblem tidak terlihat pada pembesaran.
 **Bergantung pada:** Task 1
 
-### Task 4: Navbar dan tombol kembali
+### Task 4: Navbar dan tombol kembali (selesai)
 **Files:** `[MODIFY] src/pages/index.astro`, `src/styles/global.css`
 - Tukar posisi dua tombol. Di halaman 360°, matahari/bulan tetap di kanan karena All homes tidak tampil.
 - Tombol "Leave" di tur tanpa latar, teks putih dengan bayangan. Urutan Tab mengikuti urutan yang terlihat.
