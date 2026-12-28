@@ -1,8 +1,8 @@
-// lewat(kerja): kisi menutup, kerja() mengganti halaman, lalu kisi membuka setelah kerja selesai (paling lama 8 detik).
+// lewat(kerja): kisi menutup, kerja() mengganti halaman, lalu kisi membuka setelah kerja selesai (paling lama 8 detik, atau 30 bila kemajuannya terlihat).
 // Panggilan baru membatalkan yang lama; kisi hanya dibuka oleh panggilan terakhir.
 const el = document.querySelector('.kisi'), tidur = ms => new Promise(r => setTimeout(r, ms)); let n = 0, tertutup = null;
 export async function lewat(kerja) { const k = ++n; el.classList.add('rapat'); el.querySelector('p').hidden = true; await (tertutup ??= tidur(270)); if (k !== n) return;
-  try { await Promise.race([kerja(), tidur(8000)]); } catch (e) { console.error(e); } if (k !== n) return;
+  try { await Promise.race([kerja(), tidur(8000).then(() => kabar.hidden ? 0 : tidur(22000))]); } catch (e) { console.error(e); } if (k !== n) return;
   await tidur(60); if (k !== n) return; el.classList.remove('rapat'); tertutup = null; }
 const kabar = el.querySelector('p'); export const kabari = (s, f) => { kabar.querySelector('span').textContent = s; kabar.style.setProperty('--f', f); kabar.hidden = false; };
 

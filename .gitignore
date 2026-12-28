@@ -5,3 +5,6 @@ dist/
 .beku/
 .env*
 !.env.example
+
+# foto acuan model, hanya disimpan lokal
+acuan/
