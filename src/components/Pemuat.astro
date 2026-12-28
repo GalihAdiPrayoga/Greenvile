@@ -1,0 +1,10 @@
+---
+// Loader pertama: nama kawasan sebagai jendela. Gambar siteplan mengisi huruf mengikuti unduhan, lalu satu huruf membesar sampai siteplan 3D terlihat.
+import { statSync } from 'node:fs';
+import { NAMA } from '../data/kontak.js';
+const besar = ['kawasan', 'mobil'].reduce((a, n) => a + statSync(`public/model/${n}.glb`).size, 0);
+---
+<div class="pemuat" data-besar={besar} aria-hidden="true">
+  <div class="isi-huruf"><img src="/siteplan.webp" alt="" width="1600" height="900" fetchpriority="high" /></div>
+  <svg><mask id="huruf"><rect width="100%" height="100%" fill="#fff" /><text x="50%" y="50%" fill="#000">{NAMA}</text></mask><rect width="100%" height="100%" mask="url(#huruf)" /></svg>
+</div>

@@ -1,0 +1,12 @@
+// lewat(kerja): kisi menutup, kerja() mengganti halaman, lalu kisi membuka setelah kerja selesai (paling lama 8 detik).
+// Panggilan baru membatalkan yang lama; kisi hanya dibuka oleh panggilan terakhir.
+const el = document.querySelector('.kisi'), tidur = ms => new Promise(r => setTimeout(r, ms)); let n = 0, tertutup = null;
+export async function lewat(kerja) { const k = ++n; el.classList.add('rapat'); await (tertutup ??= tidur(270)); if (k !== n) return;
+  try { await Promise.race([kerja(), tidur(8000)]); } catch (e) { console.error(e); } if (k !== n) return;
+  await tidur(60); if (k !== n) return; el.classList.remove('rapat'); tertutup = null; }
+
+// loader pertama: gambar di dalam huruf bertambah mengikuti unduhan
+const P = document.querySelector('.pemuat'); export const besar = +P.dataset.besar;
+export const muat = f => P.style.setProperty('--f', Math.min(1, f));
+// huruf l dibesarkan dari tengah batangnya, jadi seluruh layar akhirnya berada di dalam huruf itu
+export const selesai = () => { muat(1); const s = P.querySelector('svg'), h = s.querySelector('text'), i = h.textContent.lastIndexOf('l'); try { const b = h.getExtentOfChar(Math.max(0, i)); s.style.transformOrigin = `${b.x + b.width / 2}px ${b.y + b.height * .5}px`; } catch {} P.classList.add('usai'); setTimeout(() => P.remove(), 1300); };

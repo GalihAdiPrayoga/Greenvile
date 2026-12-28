@@ -6,7 +6,7 @@
 
 ## Ringkasan
 1. Merek Greenvile, logo, foto, navbar, tombol kembali.
-2. Loader garis kontur dan transisi kisi kayu.
+2. Loader jendela huruf dan transisi kisi kayu.
 3. Lapangan, jembatan rangka, pulau.
 4. Mode jalan dengan karakter, masuk rumah dari jalan, peta kecil.
 5. Meletakkan objek dan membagikannya.
@@ -66,7 +66,7 @@ Semua path relatif terhadap folder `perumahan/`. Setiap tahap berakhir dengan si
 
 ## Tahap 2: Loader dan transisi
 
-### Task 5: Loader garis kontur
+### Task 5: Loader jendela huruf (selesai; desain diganti dari garis kontur ke H)
 **Files:**
 - `[NEW] src/components/Pemuat.astro`: SVG kontur dan 40 titik dibuat saat build, CSS ditulis langsung di halaman supaya tampil sebelum JavaScript selesai diunduh
 - `[MODIFY] src/pages/index.astro`: pasang, plus `noscript`
@@ -82,7 +82,7 @@ Semua path relatif terhadap folder `perumahan/`. Setiap tahap berakhir dengan si
 **Validasi:** laju 1,5 Mbps (titik bertambah bertahap), tanpa batas (tidak ada jeda buatan), tanpa WebGL, tanpa JavaScript, model gagal diunduh, gerak minimal.
 **Bergantung pada:** Task 2
 
-### Task 6: Transisi kisi kayu
+### Task 6: Transisi kisi kayu (selesai)
 **Files:**
 - `[NEW] src/scripts/kisi.js`: `lewat(kerja)` menutup, menunggu `kerja`, membuka
 - `[MODIFY] src/scripts/utama.js`: pakai di perpindahan siteplan, 360°, dan tur
@@ -116,7 +116,7 @@ Semua path relatif terhadap folder `perumahan/`. Setiap tahap berakhir dengan si
 ### Task 8: Jembatan rangka dan pulau
 **Files:** `[MODIFY] src/data/kawasan.js`, `model/luar.mjs`, `model/bahan.mjs`, `src/scripts/panggung.js` (batas geser kamera ke timur)
 
-**Detail:** rangka Warren 20 m, lima panel 4 m, tinggi 3 m, lebar jalan 2,6 m, dari promenade di z 37 ke pulau berpusat x 64. Batang atas, batang bawah, diagonal bolak-balik membentuk segitiga, pengaku atas, pelat sambungan, pagar tangan, dan kaki di air. Pulau: gundukan, gazebo, beberapa pohon.
+**Detail:** rangka Warren 20 m, lima panel 4 m, tinggi 3 m, lebar jalan 2,6 m, dari promenade di z −7 ke pulau berpusat x 64. Batang atas, batang bawah, diagonal bolak-balik membentuk segitiga, pengaku atas, pelat sambungan, pagar tangan, dan kaki di air. Pulau: gundukan, gazebo, beberapa pohon.
 
 **Validasi:** segitiga terbaca jelas dari sudut awal siteplan dan dari dekat; ujung jembatan menyambung dengan tanah; pulau tidak tertelan kabut.
 **Bergantung pada:** Task 7
@@ -255,7 +255,7 @@ Satu commit per task, jadi setiap task bisa dibatalkan sendiri. Mode jalan dan o
 2. `feat(merek): nama dan logo Greenvile`
 3. `feat(kartu): foto rumah baru`
 4. `feat(navbar): tukar tombol dan tombol kembali tanpa latar`
-5. `feat(loader): garis kontur`
+5. `feat(loader): jendela huruf`
 6. `feat(transisi): kisi kayu`
 7. `feat(kawasan): lapangan mini soccer`
 8. `feat(kawasan): jembatan rangka dan pulau`
@@ -279,7 +279,7 @@ Satu commit per task, jadi setiap task bisa dibatalkan sendiri. Mode jalan dan o
 | Jembatan rangka segitiga | 8, 9 |
 | Tombol kembali tanpa latar | 4 |
 | Tukar posisi waktu dan All homes | 4 |
-| Loader pertama kali: desain I | 5 |
+| Loader pertama kali: desain H | 5 |
 | Pindah halaman: desain J | 6 |
 | Nama Greenvile dan logo baru | 2 |
 

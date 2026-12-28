@@ -94,13 +94,13 @@ Bertanda **(usul)** = pilihan saya, ikut disetujui bersama rencananya.
 **Tampilan**
 - Foto kartu memakai 8 foto baru. Logo merek mobil dihilangkan dan foto diberi keterangan "Illustration" (usul).
 - Navbar: tombol matahari/bulan di kiri, All homes di ujung kanan. Semua tombol kembali tanpa latar.
-- Pertama dibuka: **garis kontur**. Kontur danau tergambar, 40 titik rumah menyala mengikuti unduhan sebenarnya, lalu memudar ke siteplan.
+- Pertama dibuka: **jendela huruf** (menggantikan garis kontur atas permintaan pengguna). Gambar siteplan mengisi tulisan Greenvile mengikuti unduhan sebenarnya, lalu huruf l membesar sampai siteplan 3D terlihat.
 - Pindah halaman: **kisi kayu**. Bilah menutup, menunggu halaman siap, lalu membuka. Berlaku untuk siteplan ke 360°, masuk tur, dan kembalinya. Pindah antarruangan tetap memakai gerak maju.
 - Tidak ada waktu tunggu buatan. Dengan pengaturan gerak minimal, keduanya menjadi pudar singkat.
 
 **Kawasan**
 - Clubhouse di sisi kiri diganti lapangan mini soccer 16 × 26 m: garis, gawang, jaring, lampu sorot malam.
-- Dermaga diganti jembatan rangka segitiga (Warren) menuju pulau kecil dengan gazebo (usul).
+- Dermaga diganti jembatan rangka segitiga (Warren) menuju pulau kecil dengan gazebo (usul). Letaknya di tengah tepi danau (z −7), supaya terlihat sejak tampilan awal.
 
 **Mode jalan**
 - Karakter dilihat dari belakang, berjalan di seluruh kawasan termasuk jembatan dan lapangan, tidak menembus rumah, pagar, air, atau mobil.
