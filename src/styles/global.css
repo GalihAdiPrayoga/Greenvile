@@ -6,7 +6,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sr, .lompat:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lompat { position: fixed; z-index: 20; top: .75rem; left: .75rem; padding: .7rem 1rem; background: var(--kertas); }
 
 .atas { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem var(--tepi); pointer-events: none; } .atas a { pointer-events: auto; text-decoration: none; }
-.merek { font-size: 1.45rem; font-weight: 760; font-stretch: 122%; letter-spacing: -.025em; } .alat { display: flex; gap: .5rem; }
+.merek { display: flex; align-items: center; gap: .55rem; font-size: 1.45rem; font-weight: 760; font-stretch: 122%; letter-spacing: -.025em; } .logo { height: 2.5rem; margin-block: -.4rem; fill: currentColor; } .alat { display: flex; gap: .5rem; }
 .suasana { pointer-events: auto; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.6rem; } .suasana:hover svg { scale: 1.12; } .suasana svg { grid-area: 1 / 1; width: 1.4rem; transition: opacity .3s, scale .2s, rotate .5s cubic-bezier(.2, .8, .2, 1); } .suasana[aria-checked=false] svg:last-child { opacity: 0; rotate: -90deg; } .suasana[aria-checked=true] svg:first-child { opacity: 0; rotate: 90deg; }
 .ke-daftar { pointer-events: auto; min-height: 2.75rem; padding: 0 .9rem; font-weight: 620; } .ke-daftar:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
 

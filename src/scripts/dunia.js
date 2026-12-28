@@ -59,7 +59,7 @@ if (jns == 23.) { float nyala = step(.3, h1(floor(vRumah) + floor(vDunia.y / 3.1
 { float kl = kilap(); if (kl > 0.) { vec3 N = inverseTransformDirection(normal, viewMatrix), v = normalize(cameraPosition - vDunia), R = reflect(-v, N); float f = .04 + .96 * pow(1. - max(dot(v, N), 0.), 5.); vec3 lg = mix(langit * .45, langit * 1.9 + wSurya * .16, smoothstep(-.1, .5, R.y)); reflectedLight.indirectDiffuse += lg * f * kl * clamp(vInd.g * 1.4, 0., 1.); reflectedLight.indirectDiffuse += wSurya * 9. * pow(max(dot(R, SURYA), 0.), 260.) * kl * min(1., length(reflectedLight.directDiffuse) * 6.); } }
 #endif`.replaceAll('LAMPU_MOBIL', def.MOBIL && !def.PARKIR ? '' : '* 0.').replace('SURYA', def.RUMAH ? 'vec3(-surya.z, surya.y, surya.x)' : 'surya'))
     .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = mix(vec3(dot(gl_FragColor.rgb, vec3(.3, .55, .15))), gl_FragColor.rgb, .87);\n#include <tonemapping_fragment>').replace('#include <colorspace_fragment>', '#include <colorspace_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, wKabut, kb());');
-  }; m.customProgramCacheKey = () => 'selasar' + JSON.stringify(m.defines); return m; }
+  }; m.customProgramCacheKey = () => 'greenvile' + JSON.stringify(m.defines); return m; }
 
 const DUNIA = 'varying vec3 vDunia; void main(){ vDunia = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vDunia, 1.); }';
 export const air = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, ...U }, vertexShader: DUNIA, fragmentShader: `${KB} uniform float t, malam; uniform vec3 surya, wSurya, langit, tint;

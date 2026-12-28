@@ -1,4 +1,4 @@
-# Prompt foto rumah Selasar
+# Prompt foto rumah Greenvile
 
 Delapan foto: satu tampak luar dan satu ruang dalam untuk tiap tipe. Promptnya berbahasa Inggris karena alat gambar paling konsisten dengan bahasa itu.
 
